@@ -1,0 +1,5 @@
+interface:
+  display_name: "逻辑形式化证明"
+  short_description: "Check evidence and test whether a conclusion follows"
+policy:
+  allow_implicit_invocation: false

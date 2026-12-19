@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formal-logic-proof"
+version = "0.1.0a1"
+description = "Check what follows from stated premises and inspect the evidence behind them."
+requires-python = ">=3.11"
+license = "Zlib"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = [
+  "python-docx>=1.2,<2",
+  "lxml>=5.3,<7",
+  "pypdf>=5.9,<9",
+]
+
+[project.scripts]
+formal-logic-proof = "formal_logic_proof.cli:main"
+
+[tool.setuptools]
+packages = ["formal_logic_proof", "formal_logic_proof.ui"]
+
+[tool.setuptools.package-data]
+"formal_logic_proof.ui" = ["*.html", "*.css", "*.js", "*.svg", "contact.txt"]
+
+[tool.ruff]
+line-length = 104
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
